@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sessions &amp; Query | Solace &amp; Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">Solace <span>&amp;</span> Flow</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="sessions.html" class="active">Sessions &amp; Query</a>
+        <a href="index.html#packages">Packages</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openInquiry('4-Saturday Monthly Pass (R440)')">
+          Enquire Now
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="pill-tag">Saturday 07:00 – 08:00 SAST • Online via Zoom</span>
+        <h1>How the Morning Session Flows</h1>
+        <p class="lead-text">
+          A calm, unhurried hour from home—combining gentle movement, breathwork, and relaxation before the weekend gets busy.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="grid-2">
+          <article class="visual-card">
+            <img src="gallery/practice-flow.jpg" alt="Hatha and Vinyasa yoga movement" />
+            <div class="visual-card-body">
+              <span class="badge">07:00 – 07:35</span>
+              <h3>Hatha &amp; Vinyasa / Flow</h3>
+              <p>
+                We open with grounding postures and steady Hatha alignment, then transition into gentle Vinyasa movement to warm up joints, build light strength, and release tension.
+              </p>
+            </div>
+          </article>
+
+          <article class="visual-card">
+            <img src="gallery/practice-calm.jpg" alt="Pranayama breathing and meditation" />
+            <div class="visual-card-body">
+              <span class="badge pink-badge">07:35 – 08:00</span>
+              <h3>Pranayama &amp; Meditation / Relaxation</h3>
+              <p>
+                We shift into guided breathing (pranayama) and quiet meditation or relaxation so you finish feeling centered, clear-headed, and rested.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="query-section" class="packages-band">
+      <div class="container">
+        <div class="section-header">
+          <h2>Ask a Question or Book a Spot</h2>
+          <p>Send a quick message below and we will reply via email or WhatsApp.</p>
+        </div>
+
+        <div class="query-card">
+          <form id="pageQueryForm" onsubmit="submitPageQuery(event)">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="pageName">Your Name</label>
+                <input type="text" id="pageName" placeholder="Full name" required />
+              </div>
+
+              <div class="form-group">
+                <label for="pageEmail">Email Address</label>
+                <input type="email" id="pageEmail" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="pagePhone">WhatsApp Number</label>
+                <input type="tel" id="pagePhone" placeholder="e.g. 067 290 1090" required />
+              </div>
+
+              <div class="form-group">
+                <label for="pageTopic">What are you interested in?</label>
+                <select id="pageTopic">
+                  <option value="Single Drop-In (R130)">Single Drop-In (R130)</option>
+                  <option value="4-Saturday Monthly Pass (R440)">4-Saturday Monthly Pass (R440)</option>
+                  <option value="1-on-1 Private Zoom (R350)">1-on-1 Private Zoom (R350)</option>
+                  <option value="General Question" selected>General Question</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="pageMessage">Your Question or Message</label>
+              <textarea id="pageMessage" rows="4" placeholder="Ask anything about beginner experience, Saturday timing, or Zoom access..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="pageSubmitBtn">
+              Send Query
+            </button>
+          </form>
+
+          <div class="success-box" id="pageSuccessState">
+            <span class="success-pill">Query Sent • Ref #<span id="pageRefCode">SF2048</span></span>
+            <h4>Message Received</h4>
+            <p id="pageConfirmationText"></p>
+            <a id="pageWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-full">
+              Chat on WhatsApp Too
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Solace &amp; Flow</strong> • Live Saturday Zoom Yoga (07:00 – 08:00 SAST)
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="sessions.html">Sessions &amp; Query</a>
+        <a href="mailto:jasum.m0808@gmail.com">jasum.m0808@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <a
+    href="https://wa.me/27672901090?text=Hi!%20I%27d%20like%20to%20ask%20about%20Saturday%20Zoom%20yoga."
+    target="_blank"
+    rel="noopener"
+    class="wa-float"
+  >
+    WhatsApp
+  </a>
+
+  <!-- Shared Modal -->
+  <div class="modal-backdrop" id="inquiryModal" onclick="handleBackdropClick(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Class Inquiry</h3>
+        <button type="button" class="close-btn" onclick="closeInquiry()" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="inquiryForm" onsubmit="submitModalQuery(event)">
+          <div class="selected-box">
+            <span>Selected Option</span>
+            <strong id="modalPackageLabel">4-Saturday Monthly Pass (R440)</strong>
+          </div>
+
+          <div class="form-group">
+            <label for="pkgSelect">Package / Option</label>
+            <select id="pkgSelect" onchange="syncPackageSelect()">
+              <option value="Single Drop-In (R130)">Single Drop-In — R130</option>
+              <option value="4-Saturday Monthly Pass (R440)" selected>4-Saturday Monthly Pass — R440</option>
+              <option value="1-on-1 Private Zoom (R350)">1-on-1 Private Zoom — R350</option>
+              <option value="General Question">General Question</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="clientName">Full Name</label>
+            <input type="text" id="clientName" placeholder="Your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="clientEmail">Email Address</label>
+            <input type="email" id="clientEmail" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="clientPhone">WhatsApp Number</label>
+            <input type="tel" id="clientPhone" placeholder="e.g. 067 290 1090" required />
+          </div>
+
+          <div class="form-group">
+            <label for="startDate">Preferred Saturday</label>
+            <select id="startDate">
+              <option value="Saturday 07:00 – 08:00 (Next Session)">Saturday 07:00 – 08:00 (Next Session)</option>
+              <option value="Saturday 07:00 – 08:00 (Following Week)">Saturday 07:00 – 08:00 (Following Week)</option>
+              <option value="Private Zoom (Flexible Slot)">Private Zoom (Flexible Slot)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="clientMessage">Message or Question (Optional)</label>
+            <textarea id="clientMessage" rows="3" placeholder="Any questions about beginner level, Zoom setup, or sessions..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="querySubmitBtn">
+            Send Inquiry
+          </button>
+        </form>
+
+        <div class="success-box" id="successState">
+          <span class="success-pill">Query Sent • Ref #<span id="refCode">SF1024</span></span>
+          <h4>Thank You!</h4>
+          <p id="confirmationText"></p>
+          <a id="waConfirmBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-full">
+            Also Send via WhatsApp
+          </a>
+          <button type="button" class="btn btn-outline btn-full" style="margin-top: 10px;" onclick="closeInquiry()">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
