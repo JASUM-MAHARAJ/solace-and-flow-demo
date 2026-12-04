@@ -16,12 +16,30 @@
   <header>
     <div class="container nav-inner">
       <a href="index.html" class="brand-logo">Solace <span>&amp;</span> Flow</a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="sessions.html" class="active">Sessions &amp; Packages</a>
-        <a href="#packages">Packages</a>
-        <a href="#query-section">Ask a Question</a>
-        <button type="button" class="btn btn-primary btn-sm" onclick="openInquiry('4-Saturday Monthly Pass (R440)')">
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        onclick="toggleMenu()"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" onclick="closeMenu()">Home</a>
+        <a href="sessions.html" class="active" onclick="closeMenu()">Sessions &amp; Packages</a>
+        <a href="#packages" onclick="closeMenu()">Packages</a>
+        <a href="#query-section" onclick="closeMenu()">Ask a Question</a>
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          onclick="closeMenu(); openInquiry('4-Saturday Monthly Pass (R440)')"
+        >
           Enquire Now
         </button>
       </nav>
@@ -67,7 +85,7 @@
       </div>
     </section>
 
-    <!-- Packages Section Moved Here -->
+    <!-- Packages Section -->
     <section id="packages" class="practices-band">
       <div class="container">
         <div class="section-header">
@@ -189,14 +207,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>
-        <strong>Solace &amp; Flow</strong> • Live Saturday Zoom Yoga (07:00 – 08:00 SAST)
-      </div>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="sessions.html">Sessions &amp; Packages</a>
-        <a href="mailto:jasum.m0808@gmail.com">jasum.m0808@gmail.com</a>
-      </div>
+      <p>&copy; 2026 Solace &amp; Flow</p>
     </div>
   </footer>
 

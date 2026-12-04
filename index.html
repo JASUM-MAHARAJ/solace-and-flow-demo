@@ -16,12 +16,30 @@
   <header>
     <div class="container nav-inner">
       <a href="index.html" class="brand-logo">Solace <span>&amp;</span> Flow</a>
-      <nav class="nav-links">
-        <a href="index.html" class="active">Home</a>
-        <a href="#practices">What We Practice</a>
-        <a href="#benefits">Why It Works</a>
-        <a href="sessions.html">Sessions &amp; Packages</a>
-        <button type="button" class="btn btn-primary btn-sm" onclick="openInquiry('General Question')">
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        onclick="toggleMenu()"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active" onclick="closeMenu()">Home</a>
+        <a href="#practices" onclick="closeMenu()">What We Practice</a>
+        <a href="#benefits" onclick="closeMenu()">Why It Works</a>
+        <a href="sessions.html" onclick="closeMenu()">Sessions &amp; Packages</a>
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          onclick="closeMenu(); openInquiry('General Question')"
+        >
           Ask a Question
         </button>
       </nav>
@@ -195,14 +213,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>
-        <strong>Solace &amp; Flow</strong> • Live Saturday Zoom Yoga (07:00 – 08:00 SAST)
-      </div>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="sessions.html">Sessions &amp; Packages</a>
-        <a href="mailto:jasum.m0808@gmail.com">jasum.m0808@gmail.com</a>
-      </div>
+      <p>&copy; 2026 Solace &amp; Flow</p>
     </div>
   </footer>
 

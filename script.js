@@ -1,8 +1,25 @@
-// Paste your free Web3Forms access key (linked to jasum.m0808@gmail.com) below:
 const WEB3FORMS_ACCESS_KEY = "761ac851-a89a-4e04-9ebe-e04353947f3c";
 const WHATSAPP_NUMBER = "27672901090";
 
 let selectedOption = "4-Saturday Monthly Pass (R440)";
+
+function toggleMenu() {
+  const nav = document.getElementById("navLinks");
+  const btn = document.getElementById("menuToggle");
+  if (!nav || !btn) return;
+
+  const isOpen = nav.classList.toggle("open");
+  btn.setAttribute("aria-expanded", String(isOpen));
+}
+
+function closeMenu() {
+  const nav = document.getElementById("navLinks");
+  const btn = document.getElementById("menuToggle");
+  if (!nav || !btn) return;
+
+  nav.classList.remove("open");
+  btn.setAttribute("aria-expanded", "false");
+}
 
 function openInquiry(optionLabel) {
   selectedOption = optionLabel;
