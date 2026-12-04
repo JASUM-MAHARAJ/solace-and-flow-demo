@@ -34,12 +34,12 @@ function handleBackdropClick(event) {
 }
 
 async function sendToWeb3Forms(payload) {
-  if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "761ac851-a89a-4e04-9ebe-e04353947f3c") {
+  if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY_HERE") {
     return;
   }
 
   try {
-    await fetch("https://api.web3forms.com/submit", {
+    const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -51,6 +51,11 @@ async function sendToWeb3Forms(payload) {
         ...payload
       })
     });
+
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      console.error("Web3Forms rejected submission:", data);
+    }
   } catch (err) {
     console.error("Web3Forms submission failed:", err);
   }
