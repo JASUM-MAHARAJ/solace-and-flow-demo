@@ -83,7 +83,7 @@ header {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
   font-size: 0.92rem;
   font-weight: 500;
 }
@@ -219,31 +219,101 @@ header {
 }
 
 section {
-  padding: 60px 0;
+  padding: 64px 0;
 }
 
 .section-header {
   text-align: center;
-  max-width: 580px;
-  margin: 0 auto 38px;
+  max-width: 620px;
+  margin: 0 auto 42px;
 }
 
 .section-header h2 {
   font-size: clamp(1.95rem, 3.3vw, 2.6rem);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .section-header p {
   color: var(--text-muted);
 }
 
-/* Grids & Cards */
-.grid-4 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+.practices-band {
+  background-color: rgba(220, 236, 224, 0.35);
+  border-top: 1px solid rgba(59, 99, 75, 0.08);
+  border-bottom: 1px solid rgba(59, 99, 75, 0.08);
 }
 
+/* Detailed Alternating Practice Cards (Home Page) */
+.detail-stack {
+  display: grid;
+  gap: 28px;
+}
+
+.detail-card {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  border: 1.5px solid var(--pastel-green);
+}
+
+.detail-card.pink-border {
+  border-color: var(--pastel-pink);
+}
+
+.detail-card.reverse .detail-media {
+  order: 2;
+}
+
+.detail-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 290px;
+  object-fit: cover;
+}
+
+.detail-body {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.detail-body h3 {
+  font-size: 1.85rem;
+  margin-bottom: 10px;
+}
+
+.detail-body p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  margin-bottom: 16px;
+}
+
+.benefit-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.benefit-list li {
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  padding-left: 20px;
+  position: relative;
+}
+
+.benefit-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent-green);
+  font-weight: 700;
+}
+
+/* Grids & Info Cards */
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -256,21 +326,49 @@ section {
   gap: 24px;
 }
 
-.practice-card {
+.info-card {
   background-color: var(--white);
   border: 1.5px solid var(--pastel-green);
   border-radius: var(--radius-lg);
-  padding: 26px;
+  padding: 28px;
   box-shadow: var(--shadow-soft);
 }
 
-.practice-card.green-tint {
-  background-color: rgba(220, 236, 224, 0.28);
+.info-card.pink-card {
+  border-color: var(--pastel-pink);
+  background-color: rgba(248, 220, 224, 0.22);
 }
 
-.practice-card.pink-tint {
-  background-color: rgba(248, 220, 224, 0.28);
-  border-color: var(--pastel-pink);
+.info-card h3 {
+  font-size: 1.55rem;
+  margin-bottom: 8px;
+}
+
+.info-card p {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+.cta-banner {
+  margin-top: 40px;
+  background: linear-gradient(135deg, var(--pastel-green), var(--pastel-pink));
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cta-banner h3 {
+  font-size: 1.75rem;
+  margin-bottom: 4px;
+}
+
+.cta-banner p {
+  color: var(--text-dark);
+  font-size: 0.95rem;
 }
 
 .badge {
@@ -281,20 +379,11 @@ section {
   padding: 4px 12px;
   border-radius: 999px;
   margin-bottom: 10px;
+  width: fit-content;
 }
 
 .pink-badge {
   background-color: var(--pastel-pink);
-}
-
-.practice-card h3 {
-  font-size: 1.55rem;
-  margin-bottom: 8px;
-}
-
-.practice-card p {
-  color: var(--text-muted);
-  font-size: 0.93rem;
 }
 
 .visual-card {
@@ -326,12 +415,6 @@ section {
 }
 
 /* Packages & Query Card */
-.packages-band {
-  background-color: rgba(220, 236, 224, 0.35);
-  border-top: 1px solid rgba(59, 99, 75, 0.08);
-  border-bottom: 1px solid rgba(59, 99, 75, 0.08);
-}
-
 .package-card {
   background-color: var(--white);
   border: 1.5px solid var(--pastel-green);
@@ -564,18 +647,82 @@ footer {
 }
 
 @media (max-width: 860px) {
+  body {
+    padding-bottom: 72px; /* Keeps content clear of floating WhatsApp button */
+  }
+
+  .nav-inner {
+    min-height: 64px;
+  }
+
+  .brand-logo {
+    font-size: 1.45rem;
+  }
+
+  /* Keep both page links visible on mobile; hide extra anchor jumps */
+  .nav-links {
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+
+  .nav-links a[href^="#"],
+  .nav-links .btn-sm {
+    display: none;
+  }
+
+  .hero {
+    padding: 32px 0 44px;
+  }
+
   .hero-grid,
   .grid-3,
-  .grid-4,
-  .grid-2 {
+  .grid-2,
+  .detail-card {
     grid-template-columns: 1fr;
   }
 
-  .hero-card img {
-    height: 290px;
+  .detail-card.reverse .detail-media {
+    order: 0;
   }
 
-  .nav-links a:not(.active) {
-    display: none;
+  .hero-card img {
+    height: 240px;
+  }
+
+  .detail-media img {
+    min-height: 210px;
+    max-height: 240px;
+  }
+
+  .detail-body,
+  .package-card,
+  .info-card,
+  .query-card {
+    padding: 22px 18px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  /* Prevent iOS auto-zoom on input focus & improve tap comfort */
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px;
+    min-height: 46px;
+  }
+
+  /* Keep modal scrollable when phone keyboard opens */
+  .modal-box {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .wa-float {
+    right: 14px;
+    bottom: 14px;
+    padding: 11px 16px;
+    font-size: 0.84rem;
   }
 }

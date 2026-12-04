@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sessions &amp; Query | Solace &amp; Flow</title>
+  <title>Sessions &amp; Packages | Solace &amp; Flow</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,8 +18,9 @@
       <a href="index.html" class="brand-logo">Solace <span>&amp;</span> Flow</a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
-        <a href="sessions.html" class="active">Sessions &amp; Query</a>
-        <a href="index.html#packages">Packages</a>
+        <a href="sessions.html" class="active">Sessions &amp; Packages</a>
+        <a href="#packages">Packages</a>
+        <a href="#query-section">Ask a Question</a>
         <button type="button" class="btn btn-primary btn-sm" onclick="openInquiry('4-Saturday Monthly Pass (R440)')">
           Enquire Now
         </button>
@@ -45,7 +46,7 @@
             <img src="gallery/practice-flow.jpg" alt="Hatha and Vinyasa yoga movement" />
             <div class="visual-card-body">
               <span class="badge">07:00 – 07:35</span>
-              <h3>Hatha &amp; Vinyasa / Flow</h3>
+              <h3>Part 1: Hatha &amp; Vinyasa / Flow</h3>
               <p>
                 We open with grounding postures and steady Hatha alignment, then transition into gentle Vinyasa movement to warm up joints, build light strength, and release tension.
               </p>
@@ -56,7 +57,7 @@
             <img src="gallery/practice-calm.jpg" alt="Pranayama breathing and meditation" />
             <div class="visual-card-body">
               <span class="badge pink-badge">07:35 – 08:00</span>
-              <h3>Pranayama &amp; Meditation / Relaxation</h3>
+              <h3>Part 2: Pranayama &amp; Meditation / Relaxation</h3>
               <p>
                 We shift into guided breathing (pranayama) and quiet meditation or relaxation so you finish feeling centered, clear-headed, and rested.
               </p>
@@ -66,7 +67,66 @@
       </div>
     </section>
 
-    <section id="query-section" class="packages-band">
+    <!-- Packages Section Moved Here -->
+    <section id="packages" class="practices-band">
+      <div class="container">
+        <div class="section-header">
+          <h2>Saturday Zoom Packages</h2>
+          <p>Select a pass below to reserve your spot or ask a question.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="package-card">
+            <div>
+              <h3>Single Drop-In</h3>
+              <div class="price">R130 <span>/ Saturday</span></div>
+              <ul class="feature-list">
+                <li>1 × Live 60-min Zoom class (07:00–08:00)</li>
+                <li>Full Hatha, Flow, Pranayama &amp; Relaxation</li>
+                <li>Great for trying a morning session first</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline btn-full" onclick="openInquiry('Single Drop-In (R130)')">
+              Enquire About Drop-In
+            </button>
+          </article>
+
+          <article class="package-card featured">
+            <span class="popular-pill">Most Popular</span>
+            <div>
+              <h3>4-Saturday Monthly Pass</h3>
+              <div class="price">R440 <span>/ 4 Saturdays</span></div>
+              <ul class="feature-list">
+                <li>4 × Live Saturday Zoom classes (R110 each)</li>
+                <li>Saves R80 vs. four single drop-ins</li>
+                <li>Weekly Zoom reminder sent ahead of time</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" onclick="openInquiry('4-Saturday Monthly Pass (R440)')">
+              Enquire About 4-Class Pass
+            </button>
+          </article>
+
+          <article class="package-card">
+            <div>
+              <h3>1-on-1 Private Zoom</h3>
+              <div class="price">R350 <span>/ session</span></div>
+              <ul class="feature-list">
+                <li>60-minute private online session</li>
+                <li>Tailored to Hatha, Flow, Breathwork or Rest</li>
+                <li>Time arranged directly via WhatsApp</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline btn-full" onclick="openInquiry('1-on-1 Private Zoom (R350)')">
+              Enquire About Private Session
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Query Form -->
+    <section id="query-section">
       <div class="container">
         <div class="section-header">
           <h2>Ask a Question or Book a Spot</h2>
@@ -134,7 +194,7 @@
       </div>
       <div class="footer-links">
         <a href="index.html">Home</a>
-        <a href="sessions.html">Sessions &amp; Query</a>
+        <a href="sessions.html">Sessions &amp; Packages</a>
         <a href="mailto:jasum.m0808@gmail.com">jasum.m0808@gmail.com</a>
       </div>
     </div>
@@ -167,10 +227,10 @@
           <div class="form-group">
             <label for="pkgSelect">Package / Option</label>
             <select id="pkgSelect" onchange="syncPackageSelect()">
+              <option value="General Question">General Question</option>
               <option value="Single Drop-In (R130)">Single Drop-In — R130</option>
               <option value="4-Saturday Monthly Pass (R440)" selected>4-Saturday Monthly Pass — R440</option>
               <option value="1-on-1 Private Zoom (R350)">1-on-1 Private Zoom — R350</option>
-              <option value="General Question">General Question</option>
             </select>
           </div>
 
